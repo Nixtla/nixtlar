@@ -47,7 +47,7 @@
       dt <- format(dt, "%Y-%m-%d")
     } else if(freq %in% c("B")){
       dt <- seq(from = start_date, by = "day", length.out = h+1+ceiling(h/5)*2+2) # ceiling(h/5)*2+2 ~ number of weeks*2 days (Saturday and Sunday) plus an extra weekend to be on the safe side
-      dt <- dt[!weekdays(dt) %in% c("Saturday", "Sunday")]
+      dt <- dt[lubridate::wday(dt, week_start = 1) %in% 1:5]
       dt <- format(dt, "%Y-%m-%d")
     } else {
       dt <- seq(from = start_date, by = r_freq, length.out = h+1)
